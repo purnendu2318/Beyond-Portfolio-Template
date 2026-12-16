@@ -25,19 +25,20 @@ function inspect(portfolio){
   win.HTMLAnchorElement.prototype.click=function(){};
   async function verify(){
     check(d.documentElement.scrollWidth<=win.innerWidth,'page overflow');
-      change(get('input'),'Mira Roy');
+      const name=win.innerWidth<=320?'AlexandrinaFeatherstonehaugh':'Mira Roy';
+      change(get('input'),name);
       const preview=get('iframe').contentDocument;
       for(const layout of ['classic','gallery','journal']){
         change(get('select'),layout);
         check(preview.body.dataset.layout===layout,'layout');
-        check(preview.documentElement.scrollWidth<=get('iframe').contentWindow.innerWidth,'preview overflow');
+        check(preview.documentElement.scrollWidth<=get('iframe').contentWindow.innerWidth,'preview overflow '+layout);
       }
-      check(preview.querySelector('#name').textContent==='Mira Roy','name');
+      check(preview.querySelector('#name').textContent===name,'name');
       get('#add').click();
       check(preview.querySelectorAll('article').length===4,'project');
       get('[type=submit]').click();
       const profile=JSON.parse((await blob.text()).split(' = ')[1].trim().slice(0,-1));
-      check(profile.name==='Mira Roy' && profile.projects.length===4,'profile export');
+      check(profile.name===name && profile.projects.length===4,'profile export');
   }
   verify().then(()=>document.title='Passed').catch(err=>document.title=String(err));
 }

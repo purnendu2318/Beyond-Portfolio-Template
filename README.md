@@ -1,10 +1,12 @@
 # Beyond Portfolio Template
 
-![Beyond · Portfolio template  /  Vanilla JS](docs/cover.svg)
+A responsive developer portfolio with six themes, three layouts and a visual editor. Edit one file or use the studio to generate it. No build tools, external fonts or API keys.
 
-[**Use this template →**](https://github.com/purnendu2318/Beyond-Portfolio-Template/generate) · [Live demo](https://purnendu2318.github.io/Beyond-Portfolio-Template/) · [MIT](LICENSE)
+[**Customize a portfolio**](https://purnendu2318.github.io/Beyond-Portfolio-Template/editor.html) · [Live site](https://purnendu2318.github.io/Beyond-Portfolio-Template/) · [Use this template](https://github.com/purnendu2318/Beyond-Portfolio-Template/generate) · [MIT](LICENSE) · [Contribute](CONTRIBUTING.md)
 
-A responsive personal site with six themes, project notes and a contact link. The demo uses a fictional developer. No résumé, third-party fonts, analytics, build tools or external API keys.
+[![Portfolio preview showing Classic, Journal and Gallery](docs/preview.svg)](https://purnendu2318.github.io/Beyond-Portfolio-Template/editor.html)
+
+Open the editor, change the name and try Gallery. Your first project becomes the feature. Choose **Download profile.js** and replace the file in your own copy. Closing the tab discards unsaved edits. The sample profile is fictional.
 
 ## Make it yours
 
@@ -32,14 +34,14 @@ Copy an object into the projects array, separated by commas. The monogram comes 
 
 [SixWorlds.js](https://github.com/purnendu2318/SixWorlds.js) is included locally. Native buttons change CSS variables and layout rules. Each path gets its own preference key. Browser storage is optional.
 
-## Contributing
-
-Run `npm test` with Node 22 or newer. The tests check project data and theme behaviour. A good first contribution is a test for long names at 320px. Please include reproduction steps and remove personal information from screenshots. Keep the MIT notice in copies.
-
 ## Visual editor
 
-Open [Beyond Studio](editor.html) over HTTP. Choose Classic, Journal or Gallery (the first project is featured), edit the sample content and check the phone preview. The Theme field sets the starting theme for new visitors. Returning visitors keep their own choice. Edits stay in the tab until you download profile.js. Replace the file in your copy and commit it before deploying. The editor never writes to GitHub.
+Open [Beyond Studio](https://purnendu2318.github.io/Beyond-Portfolio-Template/editor.html) over HTTP. Choose Classic, Journal or Gallery (the first project is featured), edit the sample content and check the phone preview. The Theme field sets the starting theme for new visitors. Returning visitors keep their own choice. Edits stay in the tab until you download profile.js. Replace the file in your copy and commit it before deploying. The editor never writes to GitHub.
 
 [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpurnendu2318%2FBeyond-Portfolio-Template) · [Deploy with Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/purnendu2318/Beyond-Portfolio-Template)
 
 These shortcuts start from the upstream default branch. To deploy your edits, import your own repository instead. Use the repository root as the static output with no build command.
+
+## Browser checks
+
+Run `npm test` with Node 22 or newer. GitHub Actions runs the browser checks in Chrome at 320 and 1200 pixels. These checks skip locally if the google-chrome command is missing. See the [contribution guide](CONTRIBUTING.md) for manual checks and [release notes](CHANGELOG.md) for changes.

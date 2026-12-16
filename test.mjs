@@ -51,3 +51,34 @@ test('Profile has contact details and complete projects',()=>{
     if(p.url) assert(['https:','http:'].includes(new URL(p.url).protocol));
   }
 });
+
+test('render layout variants, update projects and suppress unsafe links',async()=>{
+  function element(tag){
+    return {tag,children:[],dataset:{},append(child){this.children.push(child)},
+      replaceChildren(){this.children=[]},setAttribute(){},addEventListener(){}};
+  }
+  const nodes=new Map();
+  const doc={body:element('body'),documentElement:element('html'),createElement:element,
+    querySelector(key){
+      if(!nodes.has(key)) nodes.set(key,{...element(key),ownerDocument:doc});
+      return nodes.get(key);
+    }};
+  globalThis.document=doc;
+  globalThis.window={parent:null};
+  globalThis.location={search:'',pathname:'/'};
+  try {
+    const {render}=await import('./main.js');
+    for(const layout of ['classic','journal','gallery']){
+      render({...profile,layout,name:'Test User',projects:[{...profile.projects[0],url:'javascript:void(0)'}]});
+      assert.equal(doc.body.dataset.layout,layout);
+      assert.equal(nodes.get('#monogram').textContent,'TU');
+      const cards=nodes.get('#projects').children;
+      assert.equal(cards.length,1);
+      assert(!cards[0].children.some(child=>child.tag==='a'));
+    }
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+    delete globalThis.location;
+  }
+});

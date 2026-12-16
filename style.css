@@ -35,3 +35,21 @@ summary{cursor:pointer;padding:12px 0}
   .art b{font-size:2rem}
   footer h2{margin:0}
 }
+[data-layout=journal] .intro{display:block}
+[data-layout=journal] .art{display:none}
+[data-layout=journal] h1{max-width:15ch;font-style:italic}
+[data-layout=journal] #projects{grid-template-columns:1fr}
+[data-layout=journal] article{display:grid;grid-template-columns:1fr 2fr;gap:1em}
+[data-layout=journal] article>*{grid-column:2;margin:0}
+[data-layout=journal] article small{grid-column:1;grid-row:1}
+[data-layout=gallery] .art{border-radius:1rem}
+[data-layout=gallery] article{padding:1.6em;border:1px solid var(--accent);border-radius:18px;background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+[data-layout=gallery] article:first-child{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+[data-layout=gallery] article:first-child :is(small,summary,a){color:inherit}
+@media(max-width:560px){
+  [data-layout=journal] article{display:block}
+  [data-layout=journal] h3{margin:.6em 0}
+  .sixworlds button{flex:1 0 40%}
+  h1{font-size:clamp(2.3rem,10vw,3.4rem)}
+  nav{flex-wrap:wrap}
+}

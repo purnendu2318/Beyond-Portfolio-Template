@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond · Portfolio editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui;color:#20251c;background:#e7e9e3}
+main{display:grid;grid-template-columns:min(390px,38%) 1fr;height:100dvh}
+aside{background:#fffef9;padding:24px;overflow:auto}
+h1{font:36px Georgia;margin:0}h2{font:26px Georgia}
+label{display:block;margin:12px 0;font-weight:600}
+input,textarea,select,button{font:inherit;border:1px solid #b1b6ae;border-radius:8px;padding:10px;background:white;color:inherit}
+input,textarea,select{width:100%;display:block;margin-top:5px;font-weight:400}
+textarea{resize:vertical;min-height:90px}
+button,summary{cursor:pointer}button[type=submit]{background:#213d29;color:white}
+details{border-top:1px solid #ccc;padding:14px 0}
+summary{font-weight:600}section{display:flex;flex-direction:column;align-items:center;min-width:0;padding:16px;gap:12px}
+iframe{width:100%;flex:1;border:none;border-radius:12px;background:white}
+nav{display:flex;gap:6px;flex-wrap:wrap}a{color:inherit}
+@media(max-width:760px){main{display:flex;flex-direction:column-reverse}section{height:43%;padding:6px}aside{height:57%;padding:16px}}
+</style>
+<main><aside><h1>Beyond Studio</h1>
+<p>Changes stay in this tab. Download your profile before leaving. Your email will be public when deployed.</p>
+<form><nav><button type="submit">Download profile.js</button><button type="button" id="reset">Undo all</button></nav>
+<p role="status"></p><div id="fields"></div><h2>Projects</h2><div id="cards"></div>
+<button id="add" type="button">+ Add project</button></form>
+<p>Replace profile.js in your own copy, then deploy it. <a href="README.md">Setup guide</a></p></aside>
+<section><nav><button id="width">Phone preview</button><button id="top">Back to top ↑</button></nav>
+<iframe title="Live portfolio preview"></iframe></section></main>
+<script type="module" src="editor.js"></script></html>

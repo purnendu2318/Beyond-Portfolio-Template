@@ -35,3 +35,11 @@ Copy an object into the projects array, separated by commas. The monogram comes 
 ## Contributing
 
 Run `npm test` with Node 22 or newer. The tests check project data and theme behaviour. A good first contribution is a test for long names at 320px. Please include reproduction steps and remove personal information from screenshots. Keep the MIT notice in copies.
+
+## Visual editor
+
+Open [Beyond Studio](editor.html) over HTTP. Choose Classic, Journal or Gallery (the first project is featured), edit the sample content and check the phone preview. The Theme field sets the starting theme for new visitors. Returning visitors keep their own choice. Edits stay in the tab until you download profile.js. Replace the file in your copy and commit it before deploying. The editor never writes to GitHub.
+
+[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpurnendu2318%2FBeyond-Portfolio-Template) · [Deploy with Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/purnendu2318/Beyond-Portfolio-Template)
+
+These shortcuts start from the upstream default branch. To deploy your edits, import your own repository instead. Use the repository root as the static output with no build command.

@@ -82,3 +82,4 @@ test('render layout variants, update projects and suppress unsafe links',async()
     delete globalThis.location;
   }
 });
+import './browser.mjs';
